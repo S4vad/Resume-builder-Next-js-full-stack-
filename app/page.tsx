@@ -17,7 +17,7 @@ import { useRouter } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 
-export const dynamic ='force-dynamic';
+export const dynamic = 'auto';
 
 const templates = [
   {
@@ -167,10 +167,10 @@ export default function Home() {
                     <Image
                       src={template.imagePath}
                       alt={template.name}
-                      unoptimized
                       width={300}
                       height={400}
                       className="object-cover w-full h-full rounded-lg"
+                      priority={selectedTemplate === template.id}
                     />
                   </div>
                   <p className="text-sm text-gray-700 mt-2">

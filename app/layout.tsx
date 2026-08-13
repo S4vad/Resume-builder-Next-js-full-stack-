@@ -1,4 +1,5 @@
 import "./globals.css";
+import { Inter } from "next/font/google";
 import AuthProvider from "../app/providers/Session-provider";
 import ReduxProvider from "@/components/ReduxProvider";
 import SessionSync from "@/components/SessionSync";
@@ -14,6 +15,8 @@ export const metadata: Metadata = {
     icon: "/logo.png",
   },
 };
+const inter = Inter({ subsets: ["latin"] });
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -21,7 +24,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className="px-2 sm:px-0">
+      <body className={`px-2 sm:px-0 ${inter.className}`}>
         <AuthProvider>
           <ReduxProvider>
             <SessionSync />
